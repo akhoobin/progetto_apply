@@ -1,0 +1,206 @@
+{% extends "admin/base_admin.html" %}
+
+{% block admin_title %}Dashboard Amministratore{% endblock %}
+{% block admin_subtitle %}Benvenuto, {{ current_user.nome_completo or current_user.username }}! Panoramica del sistema{% endblock %}
+
+{% block admin_content %}
+<!-- Statistiche -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Utenti Totali -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition duration-200">
+        <div class="flex items-center justify-between mb-4">
+            <div class="bg-blue-100 p-3 rounded-lg">
+                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+            </div>
+            <div class="text-right">
+                <div class="text-3xl font-bold text-gray-900">{{ stats.utenti_totali }}</div>
+                <div class="text-sm text-gray-600">Utenti Totali</div>
+            </div>
+        </div>
+        <a href="{{ url_for('admin.manage_users') }}" class="text-blue-600 hover:text-blue-800 text-sm font-semibold">
+            Gestisci utenti →
+        </a>
+    </div>
+
+    <!-- Utenti Attivi -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition duration-200">
+        <div class="flex items-center justify-between mb-4">
+            <div class="bg-green-100 p-3 rounded-lg">
+                <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <div class="text-right">
+                <div class="text-3xl font-bold text-gray-900">{{ stats.utenti_attivi }}</div>
+                <div class="text-sm text-gray-600">Utenti Attivi</div>
+            </div>
+        </div>
+        <div class="text-sm text-gray-500">
+            {{ ((stats.utenti_attivi / stats.utenti_totali * 100) if stats.utenti_totali > 0 else 0)|round(1) }}% del totale
+        </div>
+    </div>
+
+    <!-- Pratiche Totali -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition duration-200">
+        <div class="flex items-center justify-between mb-4">
+            <div class="bg-purple-100 p-3 rounded-lg">
+                <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+            </div>
+            <div class="text-right">
+                <div class="text-3xl font-bold text-gray-900">{{ stats.pratiche_totali }}</div>
+                <div class="text-sm text-gray-600">Pratiche Totali</div>
+            </div>
+        </div>
+        <a href="{{ url_for('admin.admin_practices') }}" class="text-purple-600 hover:text-purple-800 text-sm font-semibold">
+            Vedi tutte →
+        </a>
+    </div>
+
+    <!-- Pratiche in Attesa -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition duration-200">
+        <div class="flex items-center justify-between mb-4">
+            <div class="bg-orange-100 p-3 rounded-lg">
+                <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <div class="text-right">
+                <div class="text-3xl font-bold text-gray-900">{{ stats.pratiche_attesa }}</div>
+                <div class="text-sm text-gray-600">In Attesa</div>
+            </div>
+        </div>
+        <a href="{{ url_for('admin.admin_practices', stato='in_attesa') }}" class="text-orange-600 hover:text-orange-800 text-sm font-semibold">
+            Gestisci →
+        </a>
+    </div>
+</div>
+
+<!-- Azioni Rapide -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <a href="{{ url_for('admin.admin_create_user') }}" 
+       class="bg-white hover:bg-gray-50 rounded-lg shadow-sm border border-gray-200 p-6 transition duration-200 group">
+        <div class="flex items-start space-x-4">
+            <div class="bg-green-100 p-3 rounded-lg group-hover:bg-green-200 transition duration-200">
+                <svg class="w-6 h-6 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                </svg>
+            </div>
+            <div class="flex-1">
+                <h3 class="text-lg font-bold text-gray-900 mb-1">Crea Nuovo Utente</h3>
+                <p class="text-sm text-gray-600">Aggiungi un account al sistema</p>
+            </div>
+        </div>
+    </a>
+
+    <a href="{{ url_for('admin.admin_create_practice') }}" 
+       class="bg-white hover:bg-gray-50 rounded-lg shadow-sm border border-gray-200 p-6 transition duration-200 group">
+        <div class="flex items-start space-x-4">
+            <div class="bg-blue-100 p-3 rounded-lg group-hover:bg-blue-200 transition duration-200">
+                <svg class="w-6 h-6 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+            </div>
+            <div class="flex-1">
+                <h3 class="text-lg font-bold text-gray-900 mb-1">Crea Nuova Pratica</h3>
+                <p class="text-sm text-gray-600">Apri una pratica per un utente</p>
+            </div>
+        </div>
+    </a>
+
+    <a href="{{ url_for('admin.admin_practices') }}" 
+       class="bg-white hover:bg-gray-50 rounded-lg shadow-sm border border-gray-200 p-6 transition duration-200 group">
+        <div class="flex items-start space-x-4">
+            <div class="bg-indigo-100 p-3 rounded-lg group-hover:bg-indigo-200 transition duration-200">
+                <svg class="w-6 h-6 text-indigo-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+            </div>
+            <div class="flex-1">
+                <h3 class="text-lg font-bold text-gray-900 mb-1">Report & Statistiche</h3>
+                <p class="text-sm text-gray-600">Analizza l'andamento</p>
+            </div>
+        </div>
+    </a>
+</div>
+
+<!-- Pratiche Recenti -->
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-xl font-bold text-gray-900">📋 Pratiche Recenti</h2>
+    </div>
+
+    {% if pratiche %}
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Utente</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Paese</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stato</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data</th>
+                    <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Azioni</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                {% for pratica in pratiche %}
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#{{ pratica.id }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ pratica.utente.username if pratica.utente else 'N/A' }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ pratica.tipo_pratica }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ pratica.paese or '-' }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        {% if pratica.stato == 'in_attesa' %}
+                            <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                ⏳ In Attesa
+                            </span>
+                        {% elif pratica.stato == 'in_lavorazione' %}
+                            <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                🔄 In Lavorazione
+                            </span>
+                        {% elif pratica.stato == 'completata' %}
+                            <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                ✅ Completata
+                            </span>
+                        {% else %}
+                            <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
+                                {{ pratica.stato }}
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        {{ pratica.data_creazione.strftime('%d/%m/%Y') if pratica.data_creazione else '-' }}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                        <a href="{{ url_for('admin.admin_edit_practice', id=pratica.id) }}" 
+                           class="text-indigo-600 hover:text-indigo-900">Modifica</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="px-6 py-4 border-t border-gray-200 bg-gray-50">
+        <a href="{{ url_for('admin.admin_practices') }}" 
+           class="text-indigo-600 hover:text-indigo-800 font-semibold text-sm">
+            Vedi tutte le pratiche →
+        </a>
+    </div>
+    {% else %}
+    <div class="p-12 text-center">
+        <div class="text-6xl mb-4">📋</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-2">Nessuna pratica</h3>
+        <p class="text-gray-600 mb-6">Non ci sono ancora pratiche nel sistema</p>
+        <a href="{{ url_for('admin.admin_create_practice') }}" 
+           class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-md transition duration-200">
+            ➕ Crea Prima Pratica
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

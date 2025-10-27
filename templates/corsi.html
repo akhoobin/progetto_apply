@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+{% block title %}Università all'estero - Apply4Europe{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-8">
+  
+  <!-- Breadcrumb -->
+  <nav class="text-gray-300 mb-6">
+    <a href="{{ url_for('dashboard') }}" class="hover:text-white">Home</a>
+    <span class="mx-2">›</span>
+    <span class="text-white">Università all'estero</span>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="mb-8">
+    <h1 class="text-5xl font-bold text-white mb-4">🎓 Università all'estero</h1>
+    <p class="text-xl text-gray-200">Tutto quello che devi sapere per studiare in Europa</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    
+    <!-- Contenuto principale -->
+    <div class="lg:col-span-2">
+      <article class="bg-white/95 backdrop-blur-sm rounded-xl shadow-2xl p-8">
+        
+        <!-- Immagine di copertina -->
+        <div class="mb-6 rounded-lg overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80" 
+               alt="Studenti università" 
+               class="w-full h-64 object-cover">
+        </div>
+
+        <!-- Introduzione -->
+        <section class="mb-8">
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">📚 Introduzione</h2>
+          <p class="text-gray-700 text-lg leading-relaxed mb-4">
+            Studiare all'estero è un'esperienza che cambia la vita. Non solo acquisirai competenze accademiche di alto livello, 
+            ma svilupperai anche una mentalità internazionale, imparerai nuove lingue e costruirai una rete di contatti globale.
+          </p>
+          <p class="text-gray-700 text-lg leading-relaxed">
+            L'Europa offre migliaia di programmi universitari in inglese e altre lingue, con costi accessibili e 
+            opportunità di borse di studio. Questa guida ti aiuterà a navigare il processo di ammissione e a fare 
+            la scelta giusta per il tuo futuro.
+          </p>
+        </section>
+
+        <!-- Sezione 1 -->
+        <section class="mb-8 pb-8 border-b border-gray-200">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">🤔 È la scelta giusta per te?</h2>
+          <div class="space-y-4 text-gray-700">
+            <p><strong>Vantaggi:</strong></p>
+            <ul class="list-disc list-inside space-y-2 ml-4">
+              <li>Esperienza internazionale riconosciuta in tutto il mondo</li>
+              <li>Costi universitari spesso inferiori rispetto ad altri paesi</li>
+              <li>Opportunità di imparare nuove lingue</li>
+              <li>Accesso a programmi di ricerca avanzati</li>
+              <li>Networking con studenti da tutto il mondo</li>
+            </ul>
+            
+            <p class="mt-4"><strong>Considera:</strong></p>
+            <ul class="list-disc list-inside space-y-2 ml-4">
+              <li>Adattamento a una nuova cultura e sistema educativo</li>
+              <li>Gestione burocratica (visti, documenti)</li>
+              <li>Costo della vita nel paese scelto</li>
+              <li>Distanza dalla famiglia</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Sezione 2 -->
+        <section class="mb-8 pb-8 border-b border-gray-200">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">🛫 Come fare l'università all'estero</h2>
+          <ol class="space-y-4 text-gray-700">
+            <li class="flex gap-3">
+              <span class="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold">1</span>
+              <div>
+                <strong>Ricerca del corso:</strong> Esplora università e programmi che corrispondono ai tuoi interessi
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold">2</span>
+              <div>
+                <strong>Requisiti di ammissione:</strong> Verifica crediti, voti minimi, test di lingua richiesti
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold">3</span>
+              <div>
+                <strong>Preparazione documenti:</strong> Diploma, trascrizioni, lettere di motivazione, CV
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold">4</span>
+              <div>
+                <strong>Domanda di ammissione:</strong> Candidati entro le scadenze (spesso tra gennaio e maggio)
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="flex-shrink-0 w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold">5</span>
+              <div>
+                <strong>Visto e alloggio:</strong> Richiedi visto studenti e cerca sistemazione
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Sezione 3 -->
+        <section class="mb-8 pb-8 border-b border-gray-200">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">🎯 Come scegliere un corso di studi</h2>
+          <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-4">
+            <p class="text-blue-900 font-semibold">💡 Consiglio</p>
+            <p class="text-blue-800">Non scegliere solo in base al ranking. Considera anche la città, il costo della vita e le opportunità di lavoro post-laurea.</p>
+          </div>
+          <p class="text-gray-700 mb-4">Fattori da considerare:</p>
+          <ul class="list-disc list-inside space-y-2 text-gray-700 ml-4">
+            <li><strong>Contenuto del programma:</strong> Materie, specializzazioni, metodi di insegnamento</li>
+            <li><strong>Lingua di insegnamento:</strong> Italiano, inglese o lingua locale</li>
+            <li><strong>Durata e struttura:</strong> 3 anni (laurea) o 2 anni (magistrale)</li>
+            <li><strong>Costi:</strong> Tasse universitarie + costo della vita</li>
+            <li><strong>Prospettive lavorative:</strong> Tasso di occupazione dei laureati</li>
+          </ul>
+        </section>
+
+        <!-- Sezione 4 -->
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">🎓 Vale la pena fare un master?</h2>
+          <p class="text-gray-700 mb-4">
+            Un master (laurea magistrale) può essere fondamentale per alcune carriere, mentre in altri casi l'esperienza 
+            lavorativa è più preziosa. Ecco quando ha senso:
+          </p>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+              <h3 class="font-bold text-green-900 mb-2">✅ Quando sì</h3>
+              <ul class="text-green-800 text-sm space-y-1">
+                <li>• Professioni regolamentate (medicina, ingegneria)</li>
+                <li>• Ricerca accademica</li>
+                <li>• Specializzazione tecnica avanzata</li>
+                <li>• Cambiare settore professionale</li>
+              </ul>
+            </div>
+            <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+              <h3 class="font-bold text-yellow-900 mb-2">⚠️ Considera alternative</h3>
+              <ul class="text-yellow-800 text-sm space-y-1">
+                <li>• Se hai già esperienza lavorativa</li>
+                <li>• Per settori dove conta la pratica</li>
+                <li>• Se il costo è troppo elevato</li>
+                <li>• Valuta master executive part-time</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA -->
+        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-lg p-6 text-center">
+          <h3 class="text-2xl font-bold text-white mb-2">Pronto a iniziare?</h3>
+          <p class="text-white/90 mb-4">Richiedi una consulenza personalizzata gratuita</p>
+          <a href="{{ url_for('help') }}" 
+             class="inline-block bg-white text-indigo-600 font-bold py-3 px-8 rounded-lg hover:bg-gray-100 transition">
+            📞 Contattaci
+          </a>
+        </div>
+
+      </article>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="lg:col-span-1">
+      <div class="bg-white/95 backdrop-blur-sm rounded-xl shadow-2xl p-6 sticky top-20">
+        <h3 class="text-xl font-bold text-gray-900 mb-4">📋 Contenuti</h3>
+        <ol class="space-y-3 text-gray-700">
+          <li class="pb-3 border-b border-gray-200">
+            <a href="#introduzione" class="hover:text-indigo-600 transition">
+              1. Introduzione
+            </a>
+          </li>
+          <li class="pb-3 border-b border-gray-200">
+            <a href="#scelta-giusta" class="hover:text-indigo-600 transition">
+              2. È la scelta giusta?
+            </a>
+          </li>
+          <li class="pb-3 border-b border-gray-200">
+            <a href="#come-fare" class="hover:text-indigo-600 transition">
+              3. Come fare l'università all'estero
+            </a>
+          </li>
+          <li class="pb-3 border-b border-gray-200">
+            <a href="#scegliere-corso" class="hover:text-indigo-600 transition">
+              4. Come scegliere un corso
+            </a>
+          </li>
+          <li>
+            <a href="#master" class="hover:text-indigo-600 transition">
+              5. Vale la pena fare un master?
+            </a>
+          </li>
+        </ol>
+
+        <!-- Link rapidi -->
+        <div class="mt-8 pt-6 border-t border-gray-200">
+          <h4 class="font-bold text-gray-900 mb-3">🔗 Link utili</h4>
+          <div class="space-y-2">
+            <a href="{{ url_for('countries') }}" class="block text-indigo-600 hover:text-indigo-800">
+              → Esplora paesi
+            </a>
+            <a href="{{ url_for('courses') }}" class="block text-indigo-600 hover:text-indigo-800">
+              → Corsi disponibili
+            </a>
+            <a href="{{ url_for('calendar') }}" class="block text-indigo-600 hover:text-indigo-800">
+              → Calendario scadenze
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+{% endblock %}

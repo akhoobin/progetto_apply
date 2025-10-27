@@ -1,0 +1,235 @@
+{% extends 'base.html' %}
+{% block title %}Università all'estero - Apply4Europe{% endblock %}
+
+{% block hero %}
+<!-- Hero minimalista -->
+<section class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2400')] bg-cover bg-center"></div>
+    </div>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
+        <!-- Breadcrumb -->
+        <nav class="text-blue-200 text-sm mb-4">
+            <a href="{{ url_for('public.homepage') }}" class="hover:text-white transition duration-200">Home</a>
+            <span class="mx-2">›</span>
+            <span class="text-white">Università all'estero</span>
+        </nav>
+        
+        <h1 class="text-4xl md:text-5xl font-bold text-white max-w-3xl">
+            Università all'estero
+        </h1>
+        <p class="text-lg text-blue-100 mt-4 max-w-2xl">
+            Tutto quello che devi sapere per studiare nelle migliori università europee
+        </p>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    <div class="flex flex-col lg:flex-row gap-8">
+        
+        <!-- Contenuto principale -->
+        <article class="lg:w-2/3">
+            <!-- Immagine copertina -->
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-8">
+                <div class="aspect-video bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1200" 
+                         alt="Campus universitario" 
+                         class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- Sezioni contenuto -->
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8">
+                <section class="mb-10" id="introduzione">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Introduzione</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Studiare all'università all'estero è un'esperienza che può trasformare la tua vita accademica e personale. L'Europa offre alcune delle migliori istituzioni educative del mondo, con programmi di studio innovativi e opportunità uniche di crescita.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        Che tu stia cercando un corso di laurea triennale, magistrale o un dottorato, questa guida ti aiuterà a navigare il processo di ammissione e a prepararti per questa avventura internazionale.
+                    </p>
+                </section>
+
+                <section class="mb-10 pb-10 border-b border-gray-200" id="scelta-giusta">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Università all'estero: è la scelta giusta?</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Decidere di studiare all'estero è una scelta importante che richiede considerazione attenta. Ecco alcuni fattori da valutare:
+                    </p>
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-5 rounded-lg border-l-4 border-blue-900">
+                            <h3 class="font-bold text-gray-900 mb-2">✅ Vantaggi</h3>
+                            <ul class="text-gray-700 space-y-2 ml-5 list-disc">
+                                <li>Esperienza internazionale valorizzata nel mondo del lavoro</li>
+                                <li>Opportunità di apprendere nuove lingue</li>
+                                <li>Accesso a programmi di studio specializzati</li>
+                                <li>Network internazionale di contatti</li>
+                            </ul>
+                        </div>
+                        <div class="bg-orange-50 p-5 rounded-lg border-l-4 border-orange-500">
+                            <h3 class="font-bold text-gray-900 mb-2">⚠️ Sfide</h3>
+                            <ul class="text-gray-700 space-y-2 ml-5 list-disc">
+                                <li>Adattamento a una nuova cultura e lingua</li>
+                                <li>Costi potenzialmente più elevati</li>
+                                <li>Distanza dalla famiglia e dagli amici</li>
+                                <li>Pratiche burocratiche complesse</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="mb-10 pb-10 border-b border-gray-200" id="come-fare">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Come fare l'università all'estero</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Il processo di candidatura per università estere richiede pianificazione e organizzazione. Ecco i passaggi principali:
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-900 text-white font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">1</div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">Ricerca e selezione</h3>
+                                <p class="text-gray-700">Identifica le università e i programmi che corrispondono ai tuoi obiettivi accademici e professionali.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-900 text-white font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">2</div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">Preparazione documenti</h3>
+                                <p class="text-gray-700">Raccogli trascrizioni, certificati linguistici, lettere di raccomandazione e CV.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-900 text-white font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">3</div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">Candidatura</h3>
+                                <p class="text-gray-700">Invia le candidature rispettando tutte le scadenze e i requisiti specifici.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-900 text-white font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">4</div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">Visto e alloggio</h3>
+                                <p class="text-gray-700">Una volta accettato, richiedi il visto studentesco e organizza l'alloggio.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="mb-10 pb-10 border-b border-gray-200" id="scegliere-corso">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Come scegliere un corso di studi</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        La scelta del corso di studi è fondamentale per il tuo futuro professionale. Considera questi aspetti:
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-5 rounded-lg">
+                            <h3 class="font-bold text-gray-900 mb-2">🎯 Interessi personali</h3>
+                            <p class="text-gray-700 text-sm">Scegli un campo che ti appassiona veramente</p>
+                        </div>
+                        <div class="bg-gray-50 p-5 rounded-lg">
+                            <h3 class="font-bold text-gray-900 mb-2">💼 Prospettive lavorative</h3>
+                            <p class="text-gray-700 text-sm">Valuta il mercato del lavoro nel settore</p>
+                        </div>
+                        <div class="bg-gray-50 p-5 rounded-lg">
+                            <h3 class="font-bold text-gray-900 mb-2">🏆 Reputazione</h3>
+                            <p class="text-gray-700 text-sm">Controlla i ranking universitari specifici</p>
+                        </div>
+                        <div class="bg-gray-50 p-5 rounded-lg">
+                            <h3 class="font-bold text-gray-900 mb-2">💰 Costi e borse</h3>
+                            <p class="text-gray-700 text-sm">Considera tasse e opportunità di finanziamento</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="master">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Vale la pena fare un master?</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Un master può essere un investimento significativo nella tua carriera. Ecco quando ha senso:
+                    </p>
+                    <ul class="text-gray-700 space-y-3 ml-5 list-disc">
+                        <li>Vuoi specializzarti in un campo specifico</li>
+                        <li>Il tuo settore richiede qualifiche avanzate</li>
+                        <li>Desideri cambiare campo professionale</li>
+                        <li>Cerchi opportunità di ricerca o dottorato</li>
+                    </ul>
+                    <div class="mt-6 bg-blue-50 p-6 rounded-lg border border-blue-200">
+                        <p class="text-sm text-gray-700 italic">
+                            💡 <strong>Consiglio:</strong> Valuta attentamente il ritorno sull'investimento considerando sia i costi diretti (tasse) che i costi opportunità (tempo fuori dal mercato del lavoro).
+                        </p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- CTA -->
+            <div class="bg-gradient-to-br from-blue-900 to-blue-800 rounded-lg p-8 text-center text-white">
+                <h3 class="text-2xl font-bold mb-3">Pronto a iniziare?</h3>
+                <p class="text-blue-100 mb-6">Esplora le opportunità nei paesi europei e trova il programma perfetto per te</p>
+                <a href="{{ url_for('public.countries_list') }}" 
+                   class="inline-block bg-white text-blue-900 font-bold py-3 px-8 rounded-md hover:bg-blue-50 transition duration-200">
+                    Esplora i Paesi
+                </a>
+            </div>
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="lg:w-1/3">
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 sticky top-24">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">Contenuti</h3>
+                <nav>
+                    <ol class="space-y-3">
+                        <li>
+                            <a href="#introduzione" class="text-blue-900 hover:text-orange-600 font-medium transition duration-200 flex items-center">
+                                <span class="mr-2">1.</span>
+                                <span>Introduzione</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#scelta-giusta" class="text-blue-900 hover:text-orange-600 font-medium transition duration-200 flex items-center">
+                                <span class="mr-2">2.</span>
+                                <span>È la scelta giusta?</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#come-fare" class="text-blue-900 hover:text-orange-600 font-medium transition duration-200 flex items-center">
+                                <span class="mr-2">3.</span>
+                                <span>Come fare l'università all'estero</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#scegliere-corso" class="text-blue-900 hover:text-orange-600 font-medium transition duration-200 flex items-center">
+                                <span class="mr-2">4.</span>
+                                <span>Come scegliere un corso di studi</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#master" class="text-blue-900 hover:text-orange-600 font-medium transition duration-200 flex items-center">
+                                <span class="mr-2">5.</span>
+                                <span>Vale la pena fare un master?</span>
+                            </a>
+                        </li>
+                    </ol>
+                </nav>
+
+                <!-- Info box -->
+                <div class="mt-8 bg-orange-50 border border-orange-200 rounded-lg p-5">
+                    <h4 class="font-bold text-gray-900 mb-2">📞 Hai bisogno di aiuto?</h4>
+                    <p class="text-sm text-gray-700 mb-3">Il nostro team è pronto a guidarti in ogni fase del processo</p>
+                    <a href="{{ url_for('public.contatti') }}" class="text-sm text-orange-600 hover:text-orange-700 font-semibold">
+                        Contattaci →
+                    </a>
+                </div>
+
+                <!-- Links utili -->
+                <div class="mt-6 pt-6 border-t border-gray-200">
+                    <h4 class="font-bold text-gray-900 mb-3 text-sm">Link utili</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="{{ url_for('public.countries_list') }}" class="text-blue-900 hover:text-orange-600 transition duration-200">Paesi disponibili</a></li>
+                        <li><a href="{{ url_for('public.articoli') }}" class="text-blue-900 hover:text-orange-600 transition duration-200">News e articoli</a></li>
+                        <li><a href="{{ url_for('public.help_page') }}" class="text-blue-900 hover:text-orange-600 transition duration-200">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}

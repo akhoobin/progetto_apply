@@ -1,0 +1,17 @@
+# Ambiente virtuale
+venv/
+env/
+
+# File di cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# File locali o IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Variabili d'ambiente
+.env

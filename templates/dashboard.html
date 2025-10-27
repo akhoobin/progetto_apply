@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Apply4Europe{% endblock %}
+
+{% block hero %}
+<!-- Hero minimalista per dashboard -->
+<section class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2400')] bg-cover bg-center"></div>
+    </div>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">
+                    Benvenuto, {{ current_user.nome_completo or current_user.username }}
+                </h1>
+                <p class="text-blue-100 text-lg">
+                    Ruolo: <span class="font-semibold text-orange-400">{{ current_user.ruolo|capitalize }}</span>
+                </p>
+            </div>
+            <a href="{{ url_for('auth.logout') }}"
+                class="hidden md:inline-block bg-white/10 hover:bg-white/20 text-white font-semibold py-2.5 px-6 rounded-md border border-white/20 transition duration-200">
+                Esci
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto -mt-8 relative z-20">
+    <!-- Statistiche Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-600 font-medium mb-1">Pratiche Totali</p>
+                    <p class="text-3xl font-bold text-gray-900">{{ pratiche.total if pratiche else 0 }}</p>
+                </div>
+                <div class="bg-blue-100 p-3 rounded-lg">
+                    <span class="text-3xl">📋</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-600 font-medium mb-1">In Attesa</p>
+                    <p class="text-3xl font-bold text-gray-900">
+                        {{ pratiche.items|selectattr('stato', 'equalto', 'in_attesa')|list|length if pratiche and pratiche.items else 0 }}
+                    </p>
+                </div>
+                <div class="bg-yellow-100 p-3 rounded-lg">
+                    <span class="text-3xl">⏳</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-600 font-medium mb-1">Completate</p>
+                    <p class="text-3xl font-bold text-gray-900">
+                        {{ pratiche.items|selectattr('stato', 'equalto', 'completata')|list|length if pratiche and pratiche.items else 0 }}
+                    </p>
+                </div>
+                <div class="bg-green-100 p-3 rounded-lg">
+                    <span class="text-3xl">✅</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabella Pratiche -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-10">
+        <div class="px-6 py-5 border-b border-gray-200">
+            <h3 class="text-xl font-bold text-gray-900">Le tue pratiche</h3>
+        </div>
+
+        {% if pratiche and pratiche.items %}
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">ID</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Tipo Pratica</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Paese</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Università</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Stato</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Data</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        {% for pratica in pratiche.items %}
+                            <tr class="hover:bg-gray-50 transition duration-150">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-500">#{{ pratica.id }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">{{ pratica.tipo_pratica }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{ pratica.paese|capitalize or '-' }}</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">{{ pratica.universita or '-' }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    {% if pratica.stato == 'in_attesa' %}
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                            In Attesa
+                                        </span>
+                                    {% elif pratica.stato == 'in_lavorazione' %}
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                            In Lavorazione
+                                        </span>
+                                    {% elif pratica.stato == 'completata' %}
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            Completata
+                                        </span>
+                                    {% else %}
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                            {{ pratica.stato|capitalize }}
+                                        </span>
+                                    {% endif %}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                                    {{ pratica.data_creazione.strftime('%d/%m/%Y') if pratica.data_creazione else '-' }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <a href="{{ url_for('dashboard.view_practice', id=pratica.id) }}"
+                                        class="text-blue-900 hover:text-orange-600 font-semibold transition duration-200">
+                                        Dettagli →
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% if pratiche.pages > 1 %}
+                <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+                    <div class="flex-1 flex justify-between sm:hidden">
+                        {% if pratiche.has_prev %}
+                            <a href="{{ url_for('dashboard.dashboard_home', page=pratiche.prev_num) }}" 
+                                class="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                                Precedente
+                            </a>
+                        {% endif %}
+                        {% if pratiche.has_next %}
+                            <a href="{{ url_for('dashboard.dashboard_home', page=pratiche.next_num) }}" 
+                                class="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                                Successiva
+                            </a>
+                        {% endif %}
+                    </div>
+                    <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+                        <div>
+                            <p class="text-sm text-gray-700">
+                                Pagina <span class="font-medium">{{ pratiche.page }}</span> di <span class="font-medium">{{ pratiche.pages }}</span>
+                            </p>
+                        </div>
+                        <div class="flex gap-2">
+                            {% if pratiche.has_prev %}
+                                <a href="{{ url_for('dashboard.dashboard_home', page=pratiche.prev_num) }}" 
+                                    class="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                                    ← Precedente
+                                </a>
+                            {% endif %}
+                            {% if pratiche.has_next %}
+                                <a href="{{ url_for('dashboard.dashboard_home', page=pratiche.next_num) }}" 
+                                    class="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                                    Successiva →
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+        {% else %}
+            <div class="px-6 py-16 text-center">
+                <div class="text-6xl mb-4">📝</div>
+                <p class="text-gray-900 text-xl font-semibold mb-2">Nessuna pratica attiva</p>
+                <p class="text-gray-600 mb-6">Inizia esplorando i paesi che ti interessano</p>
+                <a href="{{ url_for('public.countries_list') }}" class="inline-block bg-blue-900 hover:bg-blue-800 text-white font-semibold py-3 px-6 rounded-md transition duration-200">
+                    Esplora Paesi
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <a href="{{ url_for('public.countries_list') }}" 
+            class="bg-white hover:bg-gray-50 p-6 rounded-lg shadow-sm border border-gray-200 transition duration-200 group">
+            <div class="flex items-center space-x-4">
+                <div class="bg-blue-100 p-3 rounded-lg group-hover:bg-blue-200 transition duration-200">
+                    <span class="text-3xl">🌍</span>
+                </div>
+                <div>
+                    <h4 class="text-gray-900 font-bold text-lg">Esplora Paesi</h4>
+                    <p class="text-gray-600 text-sm">Scopri i requisiti di ammissione</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="{{ url_for('dashboard.courses') }}" 
+            class="bg-white hover:bg-gray-50 p-6 rounded-lg shadow-sm border border-gray-200 transition duration-200 group">
+            <div class="flex items-center space-x-4">
+                <div class="bg-orange-100 p-3 rounded-lg group-hover:bg-orange-200 transition duration-200">
+                    <span class="text-3xl">📚</span>
+                </div>
+                <div>
+                    <h4 class="text-gray-900 font-bold text-lg">Corsi</h4>
+                    <p class="text-gray-600 text-sm">Guarda i corsi disponibili</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="{{ url_for('public.contatti') }}" 
+            class="bg-white hover:bg-gray-50 p-6 rounded-lg shadow-sm border border-gray-200 transition duration-200 group">
+            <div class="flex items-center space-x-4">
+                <div class="bg-green-100 p-3 rounded-lg group-hover:bg-green-200 transition duration-200">
+                    <span class="text-3xl">💬</span>
+                </div>
+                <div>
+                    <h4 class="text-gray-900 font-bold text-lg">Supporto</h4>
+                    <p class="text-gray-600 text-sm">Hai bisogno di aiuto?</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Mobile Logout -->
+    <div class="md:hidden text-center mb-10">
+        <a href="{{ url_for('auth.logout') }}"
+            class="inline-block bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-8 rounded-md transition duration-200">
+            Esci
+        </a>
+    </div>
+</div>
+{% endblock %}

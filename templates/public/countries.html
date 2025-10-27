@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Destinazioni - Apply4Europe{% endblock %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- Header -->
+    <div class="text-center mb-12">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-primary mb-3">🌍 Destinazioni Disponibili</h1>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Scopri dove puoi studiare con Apply4Europe.
+        </p>
+    </div>
+
+    <!-- Griglia Paesi -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for slug, info in paesi.items() %}
+        <div class="content-card rounded-xl overflow-hidden fade-in-up">
+            
+            <!-- Immagine del Paese -->
+            <div class="h-48 sm:h-56 md:h-64 w-full overflow-hidden">
+                {% if slug == 'italia' %}
+                    <img src="https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=800&h=600&fit=crop" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" alt="Italia">
+                {% elif slug == 'spagna' %}
+                    <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800&h=600&fit=crop" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" alt="Spagna">
+                {% elif slug == 'germania' %}
+                    <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&h=600&fit=crop" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" alt="Germania">
+                {% elif slug == 'polonia' %}
+                    <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&h=600&fit=crop" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" alt="Polonia">
+                {% elif slug == 'olanda' or slug == 'paesi-bassi' %}
+                    <img src="https://images.unsplash.com/photo-1534351590666-13e3e96b5017?w=800&h=600&fit=crop"
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" alt="Olanda">
+                {% elif slug == 'finlandia' %}
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800&h=600&fit=crop" 
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" alt="Finlandia">
+                {% else %}
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&h=600&fit=crop"
+                         class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" alt="Europa">
+                {% endif %}
+            </div>
+
+            <!-- Testo e bottone -->
+            <div class="p-6 flex flex-col">
+                <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">{{ info.flag }} {{ info.nome }}</h3>
+                <p class="text-gray-600 mb-6 flex-grow text-center">{{ info.descrizione }}</p>
+
+                <a href="{{ url_for('public.country_detail', slug=slug) }}" 
+                   class="btn-primary color-primary text-white py-3 px-6 rounded-md font-semibold text-center transition duration-300 hover:bg-primary">
+                    Scopri di più
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</section>
+{% endblock %}
+
+
+
+

@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}Chi Siamo - Apply4Europe{% endblock %}
+
+{% block hero %}
+<!-- Hero minimalista -->
+<section class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2400')] bg-cover bg-center"></div>
+    </div>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
+        <div class="max-w-3xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                Chi Siamo
+            </h1>
+            <p class="text-lg text-blue-100">
+                La tua guida verso l'istruzione europea dal 2017
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <!-- Introduzione -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8">
+        <div class="prose prose-lg max-w-none">
+            <p class="text-gray-700 leading-relaxed text-lg mb-6">
+                Siamo un'associazione composta da <strong class="text-blue-900">consulenti professionali</strong> che, dal <strong class="text-orange-600">2017</strong>, offrono servizi di consulenza specializzata per studenti interessati a studiare nelle migliori università europee.
+            </p>
+            <p class="text-gray-700 leading-relaxed text-lg">
+                La nostra missione è <strong class="text-blue-900">semplificare il complesso percorso</strong> verso l'istruzione europea, fornendo supporto personalizzato in ogni fase del processo di ammissione e trasferimento.
+            </p>
+        </div>
+    </div>
+
+    <!-- Foto Team -->
+    <div class="mb-8 rounded-lg overflow-hidden shadow-sm border border-gray-200">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200" 
+             alt="Team Apply4Europe" 
+             class="w-full h-auto object-cover"
+             style="max-height: 400px;"
+             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200';" />
+    </div>
+
+    <!-- I Nostri Servizi -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">I Nostri Servizi</h2>
+        <p class="text-gray-700 leading-relaxed mb-6">
+            Supportiamo i nostri clienti in tutte le procedure burocratiche e forniamo consulenza completa per:
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-900">
+                <div class="text-3xl mb-3">📝</div>
+                <h3 class="font-bold text-gray-900 mb-2">Application</h3>
+                <p class="text-gray-700 text-sm">Domanda di ammissione e preparazione documentazione completa</p>
+            </div>
+
+            <div class="bg-orange-50 p-6 rounded-lg border-l-4 border-orange-500">
+                <div class="text-3xl mb-3">🎯</div>
+                <h3 class="font-bold text-gray-900 mb-2">Test di Ingresso</h3>
+                <p class="text-gray-700 text-sm">Iscrizione e preparazione per i test di ammissione universitari</p>
+            </div>
+
+            <div class="bg-green-50 p-6 rounded-lg border-l-4 border-green-600">
+                <div class="text-3xl mb-3">🛂</div>
+                <h3 class="font-bold text-gray-900 mb-2">Visto di Studio</h3>
+                <p class="text-gray-700 text-sm">Consulenza completa per l'ottenimento del visto studentesco</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Espansione Geografica -->
+    <div class="bg-gradient-to-br from-gray-50 to-blue-50 rounded-lg p-8 mb-8 border border-gray-200">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">La Nostra Crescita</h2>
+        <p class="text-gray-700 leading-relaxed mb-4">
+            All'inizio la nostra attività era focalizzata principalmente sull'<strong class="text-blue-900">Italia</strong>, ma con il tempo abbiamo ampliato il nostro supporto a molti altri paesi europei.
+        </p>
+        <p class="text-gray-700 leading-relaxed">
+            Oggi offriamo opportunità più ampie ai nostri studenti, garantendo competenza in diverse giurisdizioni universitarie e migratorie in tutta Europa.
+        </p>
+    </div>
+
+    <!-- Statistiche -->
+    <div class="grid md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 text-center">
+            <div class="text-4xl font-bold text-blue-900 mb-2">2017</div>
+            <p class="text-gray-600 font-medium">Anno di Fondazione</p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 text-center">
+            <div class="text-4xl font-bold text-orange-600 mb-2">27+</div>
+            <p class="text-gray-600 font-medium">Paesi Europei</p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 text-center">
+            <div class="text-4xl font-bold text-green-600 mb-2">100%</div>
+            <p class="text-gray-600 font-medium">Supporto Personalizzato</p>
+        </div>
+    </div>
+
+    <!-- I Nostri Valori -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8 mb-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">I Nostri Valori</h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="flex items-start space-x-4">
+                <div class="bg-blue-100 p-3 rounded-lg flex-shrink-0">
+                    <span class="text-2xl">🎓</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 mb-2">Eccellenza Educativa</h3>
+                    <p class="text-gray-700 text-sm">Ci impegniamo a guidare gli studenti verso le migliori opportunità educative in Europa</p>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+                <div class="bg-orange-100 p-3 rounded-lg flex-shrink-0">
+                    <span class="text-2xl">🤝</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 mb-2">Supporto Continuo</h3>
+                    <p class="text-gray-700 text-sm">Siamo al tuo fianco in ogni fase del percorso, dall'application all'arrivo nel paese</p>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+                <div class="bg-green-100 p-3 rounded-lg flex-shrink-0">
+                    <span class="text-2xl">⚡</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 mb-2">Efficienza</h3>
+                    <p class="text-gray-700 text-sm">Semplifichiamo le procedure burocratiche per rendere il processo veloce e trasparente</p>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+                <div class="bg-purple-100 p-3 rounded-lg flex-shrink-0">
+                    <span class="text-2xl">🌍</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900 mb-2">Visione Internazionale</h3>
+                    <p class="text-gray-700 text-sm">Competenza in diverse giurisdizioni europee per offrirti le migliori opzioni</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA finale -->
+    <div class="bg-gradient-to-br from-blue-900 to-blue-800 rounded-lg p-8 text-center text-white">
+        <h3 class="text-2xl font-bold mb-3">Pronto a Iniziare il Tuo Percorso?</h3>
+        <p class="text-blue-100 mb-6 max-w-2xl mx-auto">
+            Il nostro team di esperti è pronto ad aiutarti a realizzare il tuo sogno di studiare in Europa
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{{ url_for('public.contatti') }}" 
+               class="inline-block bg-white text-blue-900 font-bold py-3 px-8 rounded-md hover:bg-blue-50 transition duration-200">
+                Contattaci
+            </a>
+            <a href="{{ url_for('public.countries_list') }}" 
+               class="inline-block border-2 border-white text-white font-bold py-3 px-8 rounded-md hover:bg-white/10 transition duration-200">
+                Esplora i Paesi
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

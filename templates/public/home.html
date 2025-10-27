@@ -1,0 +1,296 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Apply4Europe{% endblock %}
+
+{% block hero %}
+<!-- Hero principale con animazioni -->
+<section class="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 overflow-hidden">
+    <!-- Background dinamico -->
+    <div class="absolute inset-0 opacity-10" id="hero-bg">
+        <div class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000"></div>
+    </div>
+    
+    <!-- Effetto overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-blue-900/20"></div>
+    
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center bg-white/10 backdrop-blur-sm rounded-full px-5 py-2 mb-6 animate-fade-in">
+                <span class="text-2xl mr-2">🎓</span>
+                <span class="text-white text-sm font-medium">Il tuo futuro accademico inizia qui</span>
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight animate-fade-in-up">
+                Studia nelle migliori <span class="text-orange-400">università europee</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-blue-100 mb-10 max-w-2xl mx-auto leading-relaxed animate-fade-in-up-delay">
+                Ti guidiamo in ogni fase del processo: dall'ammissione al visto, fino al tuo arrivo nel paese dei tuoi sogni
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in-up-delay-2">
+                <a href="{{ url_for('public.countries_list') }}" 
+                   class="inline-flex items-center bg-white text-blue-900 font-bold py-4 px-8 rounded-md hover:bg-blue-50 transition duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 w-full sm:w-auto justify-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Esplora i Paesi
+                </a>
+                <a href="{{ url_for('public.contatti') }}" 
+                   class="inline-flex items-center border-2 border-white text-white font-bold py-4 px-8 rounded-md hover:bg-white/10 transition duration-200 w-full sm:w-auto justify-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.649C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                    Parla con un Consulente
+                </a>
+            </div>
+            
+            <!-- Stats rapide -->
+            <div class="grid grid-cols-3 gap-4 md:gap-8 mt-16 max-w-2xl mx-auto">
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-white mb-1">27+</div>
+                    <div class="text-sm text-blue-200">Paesi UE</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-white mb-1">100+</div>
+                    <div class="text-sm text-blue-200">Università</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-white mb-1">2017</div>
+                    <div class="text-sm text-blue-200">Dal</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    
+    <!-- Servizi principali -->
+    <div class="mb-20">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                Come possiamo aiutarti
+            </h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                Supporto completo per ogni fase del tuo percorso di studi all'estero
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8 hover:shadow-md transition duration-200">
+                <div class="bg-blue-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                    <svg class="w-8 h-8 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Application & Ammissione</h3>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    Ti aiutiamo a preparare una candidatura vincente con documenti professionali e lettere motivazionali efficaci
+                </p>
+                <a href="{{ url_for('public.countries_list') }}" class="text-blue-900 hover:text-orange-600 font-semibold inline-flex items-center">
+                    Scopri di più
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8 hover:shadow-md transition duration-200">
+                <div class="bg-orange-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                    <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Visti & Permessi</h3>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    Gestiamo tutte le pratiche burocratiche per visti studenteschi e permessi di soggiorno in tutta Europa
+                </p>
+                <a href="{{ url_for('public.countries_list') }}" class="text-blue-900 hover:text-orange-600 font-semibold inline-flex items-center">
+                    Scopri di più
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8 hover:shadow-md transition duration-200">
+                <div class="bg-green-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                    <svg class="w-8 h-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Orientamento</h3>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    Consulenza personalizzata per scegliere il corso, l'università e il paese più adatti al tuo profilo
+                </p>
+                <a href="{{ url_for('public.contatti') }}" class="text-blue-900 hover:text-orange-600 font-semibold inline-flex items-center">
+                    Contattaci
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Processo -->
+    <div class="bg-gradient-to-br from-blue-50 to-orange-50 rounded-2xl p-8 md:p-12 mb-20 border border-gray-200">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4 text-center">
+                Come funziona
+            </h2>
+            <p class="text-lg text-gray-600 mb-12 text-center">
+                Un processo semplice in 4 step
+            </p>
+
+            <div class="space-y-8">
+                <div class="flex items-start">
+                    <div class="bg-blue-900 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 mr-4">1</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Consulenza iniziale</h3>
+                        <p class="text-gray-700">Analizziamo insieme il tuo profilo, i tuoi obiettivi e identifichiamo le migliori opportunità per te</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start">
+                    <div class="bg-blue-900 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 mr-4">2</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Preparazione documenti</h3>
+                        <p class="text-gray-700">Ti guidiamo nella raccolta e preparazione di tutti i documenti necessari per l'application</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start">
+                    <div class="bg-blue-900 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 mr-4">3</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Invio candidature</h3>
+                        <p class="text-gray-700">Gestiamo l'invio delle tue candidature e ti teniamo aggiornato su tutte le comunicazioni</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start">
+                    <div class="bg-blue-900 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 mr-4">4</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Visto e partenza</h3>
+                        <p class="text-gray-700">Ti assistiamo nelle pratiche per il visto e ti prepariamo alla vita nel tuo nuovo paese</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonianze (opzionale - puoi rimuovere se non hai testimonianze) -->
+    <div class="mb-20">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">
+            Storie di successo
+        </h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                <div class="flex items-center mb-4">
+                    <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                        <span class="text-blue-900 font-bold text-lg">M</span>
+                    </div>
+                    <div>
+                        <div class="font-bold text-gray-900">Marco R.</div>
+                        <div class="text-sm text-gray-600">Università di Amsterdam</div>
+                    </div>
+                </div>
+                <p class="text-gray-700 italic">
+                    "Grazie ad Apply4Europe ho potuto realizzare il mio sogno di studiare nei Paesi Bassi. Il supporto è stato fondamentale in ogni fase."
+                </p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                <div class="flex items-center mb-4">
+                    <div class="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                        <span class="text-orange-600 font-bold text-lg">S</span>
+                    </div>
+                    <div>
+                        <div class="font-bold text-gray-900">Sofia L.</div>
+                        <div class="text-sm text-gray-600">Politecnico di Monaco</div>
+                    </div>
+                </div>
+                <p class="text-gray-700 italic">
+                    "Processo veloce e senza stress. Il team mi ha seguito passo dopo passo fino all'ottenimento del visto."
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA finale -->
+    <div class="bg-gradient-to-br from-blue-900 to-blue-800 rounded-2xl p-8 md:p-12 text-center text-white mb-20">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            Pronto a iniziare la tua avventura?
+        </h2>
+        <p class="text-lg text-blue-100 mb-8 max-w-2xl mx-auto">
+            Esplora i paesi disponibili e scopri quale università europea fa per te
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{{ url_for('public.countries_list') }}" 
+               class="inline-block bg-white text-blue-900 font-bold py-4 px-8 rounded-md hover:bg-blue-50 transition duration-200">
+                Esplora i Paesi
+            </a>
+            <a href="{{ url_for('public.articoli') }}" 
+               class="inline-block border-2 border-white text-white font-bold py-4 px-8 rounded-md hover:bg-white/10 transition duration-200">
+                Leggi le News
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.animate-fade-in-up-delay {
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.animate-fade-in-up-delay-2 {
+    animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+</style>
+
+<script>
+// Background dinamico rotante
+const heroImages = [
+    'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2400',
+    'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=2400',
+    'https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=2400',
+    'https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2400'
+];
+
+const heroBg = document.getElementById('hero-bg');
+if (heroBg) {
+    const randomImage = heroImages[Math.floor(Math.random() * heroImages.length)];
+    const bgElement = heroBg.querySelector('div');
+    if (bgElement) {
+        bgElement.style.backgroundImage = `url('${randomImage}')`;
+    }
+}
+</script>
+{% endblock %}

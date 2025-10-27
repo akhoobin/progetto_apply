@@ -1,0 +1,168 @@
+
+{% extends "admin/base_admin.html" %}
+
+{% block admin_title %}Gestione Pratiche{% endblock %}
+{% block admin_subtitle %}Visualizza e gestisci tutte le pratiche degli utenti{% endblock %}
+
+{% block admin_content %}
+<!-- Header con bottone Crea -->
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+            <h2 class="text-2xl font-bold text-gray-900">Lista Pratiche</h2>
+            <p class="text-gray-600 mt-1">{{ pratiche.total }} pratiche totali nel sistema</p>
+        </div>
+        <a href="{{ url_for('admin.admin_create_practice') }}" 
+           class="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-md transition duration-200 inline-flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Nuova Pratica
+        </a>
+    </div>
+</div>
+
+<!-- Filtri Stato -->
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+    <h3 class="text-sm font-semibold text-gray-700 mb-4">🔍 Filtra per Stato:</h3>
+    <div class="flex flex-wrap gap-3">
+        <a href="{{ url_for('admin.admin_practices') }}" 
+           class="px-4 py-2 rounded-lg font-semibold transition 
+                  {% if not stato_filtro %}bg-indigo-600 text-white{% else %}bg-gray-100 text-gray-700 hover:bg-gray-200{% endif %}">
+            Tutte
+        </a>
+        <a href="{{ url_for('admin.admin_practices', stato='in_attesa') }}" 
+           class="px-4 py-2 rounded-lg font-semibold transition 
+                  {% if stato_filtro == 'in_attesa' %}bg-yellow-600 text-white{% else %}bg-gray-100 text-gray-700 hover:bg-gray-200{% endif %}">
+            ⏳ In Attesa
+        </a>
+        <a href="{{ url_for('admin.admin_practices', stato='in_lavorazione') }}" 
+           class="px-4 py-2 rounded-lg font-semibold transition 
+                  {% if stato_filtro == 'in_lavorazione' %}bg-blue-600 text-white{% else %}bg-gray-100 text-gray-700 hover:bg-gray-200{% endif %}">
+            🔄 In Lavorazione
+        </a>
+        <a href="{{ url_for('admin.admin_practices', stato='completata') }}" 
+           class="px-4 py-2 rounded-lg font-semibold transition 
+                  {% if stato_filtro == 'completata' %}bg-green-600 text-white{% else %}bg-gray-100 text-gray-700 hover:bg-gray-200{% endif %}">
+            ✅ Completata
+        </a>
+    </div>
+</div>
+
+{% if pratiche and pratiche.items %}
+<!-- Tabella Pratiche -->
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Utente</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo Pratica</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Paese</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Università</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stato</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data</th>
+                    <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Azioni</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                {% for pratica in pratiche.items %}
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">#{{ pratica.id }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold">
+                        {{ pratica.utente.username if pratica.utente else 'N/A' }}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{{ pratica.tipo_pratica }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{{ pratica.paese or '-' }}</td>
+                    <td class="px-6 py-4 text-sm text-gray-700">{{ pratica.universita or '-' }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        {% if pratica.stato == 'in_attesa' %}
+                        <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                            ⏳ In Attesa
+                        </span>
+                        {% elif pratica.stato == 'in_lavorazione' %}
+                        <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                            🔄 In Lavorazione
+                        </span>
+                        {% elif pratica.stato == 'completata' %}
+                        <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                            ✅ Completata
+                        </span>
+                        {% else %}
+                        <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
+                            {{ pratica.stato }}
+                        </span>
+                        {% endif %}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        {{ pratica.data_creazione.strftime('%d/%m/%Y') if pratica.data_creazione else '-' }}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium space-x-2">
+                        <a href="{{ url_for('admin.admin_edit_practice', id=pratica.id) }}" 
+                           class="text-indigo-600 hover:text-indigo-900 font-semibold">
+                            ✏️ Modifica
+                        </a>
+                        <form action="{{ url_for('admin.admin_delete_practice', id=pratica.id) }}" method="POST" class="inline-block" 
+                              onsubmit="return confirm('Sei sicuro di voler eliminare questa pratica?');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                            <button type="submit" class="text-red-600 hover:text-red-900 font-semibold">
+                                🗑️ Elimina
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Paginazione -->
+    {% if pratiche.pages > 1 %}
+    <div class="bg-gray-50 px-6 py-4 flex justify-between items-center border-t">
+        <div class="text-sm text-gray-600">
+            Pagina {{ pratiche.page }} di {{ pratiche.pages }} ({{ pratiche.total }} pratiche totali)
+        </div>
+        <div class="flex gap-2">
+            {% if pratiche.has_prev %}
+            <a href="{{ url_for('admin.admin_practices', page=pratiche.prev_num, stato=stato_filtro) }}" 
+               class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition text-sm font-semibold">
+                ← Precedente
+            </a>
+            {% endif %}
+            {% if pratiche.has_next %}
+            <a href="{{ url_for('admin.admin_practices', page=pratiche.next_num, stato=stato_filtro) }}" 
+               class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition text-sm font-semibold">
+                Successiva →
+            </a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% else %}
+<!-- Nessuna pratica -->
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-12 text-center">
+    <div class="text-6xl mb-4">📋</div>
+    <h3 class="text-2xl font-bold text-gray-900 mb-2">
+        {% if stato_filtro %}
+            Nessuna pratica con stato "{{ stato_filtro.replace('_', ' ') }}"
+        {% else %}
+            Nessuna pratica trovata
+        {% endif %}
+    </h3>
+    <p class="text-gray-600 mb-6">
+        {% if stato_filtro %}
+            Prova a cambiare il filtro o crea una nuova pratica
+        {% else %}
+            Inizia creando la prima pratica
+        {% endif %}
+    </p>
+    <a href="{{ url_for('admin.admin_create_practice') }}" 
+       class="inline-block bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-3 rounded-md transition duration-200">
+        ➕ Crea Nuova Pratica
+    </a>
+</div>
+{% endif %}
+{% endblock %}
